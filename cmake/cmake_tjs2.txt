@@ -13,6 +13,7 @@ set(KRKRSDL_TJS2_SRC
     ${KRKRSDL_TJS2_PATH}/tjsDateParser.cpp
     ${KRKRSDL_TJS2_PATH}/tjsDebug.cpp
     ${KRKRSDL_TJS2_PATH}/tjsDictionary.cpp
+    ${KRKRSDL_TJS2_PATH}/tjsLazyContainer.cpp
     ${KRKRSDL_TJS2_PATH}/tjsDisassemble.cpp
     ${KRKRSDL_TJS2_PATH}/tjsError.cpp
     ${KRKRSDL_TJS2_PATH}/tjsException.cpp
