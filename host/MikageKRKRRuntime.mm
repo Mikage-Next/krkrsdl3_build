@@ -1983,6 +1983,7 @@ extern "C" bool MikageKRKRGetStats(MikageKRKRStats *stats)
     stats->emoteLayerCPUReadbackBytes = profile.emoteLayerCPUReadbackBytes;
     stats->emoteLayerCPUReadbackTimeNS = profile.emoteLayerCPUReadbackTimeNS;
     stats->emoteLayerDirectDraws = profile.emoteLayerDirectDraws;
+    stats->emoteUnchangedDrawsSkipped = profile.emoteUnchangedDrawsSkipped;
 
     if (SDL_Window *window = MikageKRKRGetSDLWindow()) {
         int width = 0, height = 0;
