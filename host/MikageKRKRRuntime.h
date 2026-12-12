@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Written for Mikage (https://github.com/Mikage-Next/krkrsdl3_build); see MIKAGE-NOTICE.md.
 #pragma once
 
 #include <stdbool.h>
@@ -203,6 +205,7 @@ typedef struct MikageKRKRStats {
     uint64_t emoteLayerCPUReadbackBytes;
     uint64_t emoteLayerCPUReadbackTimeNS;
     uint64_t emoteLayerDirectDraws;
+    uint64_t emoteUnchangedDrawsSkipped;
     uint64_t emoteCaptureSkipped;
     uint64_t emoteCaptureRegionPixels;
     uint64_t emoteCaptureFullPixels;
@@ -266,6 +269,9 @@ typedef enum MikageKRKRControl {
 // Main thread, between steps.
 bool MikageKRKRRunCommand(int32_t command);
 uint32_t MikageKRKRGameControls(void);
+// Only MikageKRKRControlAuto and MikageKRKRControlSkip of MikageKRKRGameControls,
+// read without scanning the game's links and buttons; cheap enough to poll.
+uint32_t MikageKRKRGameModes(void);
 // Holds or releases Ctrl, which skips every line (read or not) while held.
 bool MikageKRKRSetControlSkip(bool held);
 // The host's trackpad cursor, as a mouse at x, y in window points.

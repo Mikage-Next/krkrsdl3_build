@@ -30,6 +30,7 @@ set(KRKRSDL_PLUGINS_SRC
     ${KRKRSDL_PLUGINS_PATH}/scriptsEx.cpp
     ${KRKRSDL_PLUGINS_PATH}/shrinkCopy.cpp
     ${KRKRSDL_PLUGINS_PATH}/textrender.cpp
+    ${KRKRSDL_PLUGINS_PATH}/util_generic.cpp
     ${KRKRSDL_PLUGINS_PATH}/TVPPlugin.cpp
     ${KRKRSDL_PLUGINS_PATH}/varfile.cpp
     ${KRKRSDL_PLUGINS_PATH}/win32dialog.cpp
@@ -53,8 +54,23 @@ set(KRKRSDL_PLUGINS_SRC
     ${KRKRSDL_PLUGINS_PATH}/extrans/turn.cpp
     ${KRKRSDL_PLUGINS_PATH}/extrans/turntrans_table.cpp
     ${KRKRSDL_PLUGINS_PATH}/extrans/wave.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/extNagano.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/3duniversal.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/blurfade.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/book.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/flutter.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/honeyturn.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/imagewipe.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/morphing.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/multiripple.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/rgbfade.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/scanline.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/spin.cpp
+    ${KRKRSDL_PLUGINS_PATH}/extNagano/zoomfade.cpp
     ${KRKRSDL_PLUGINS_PATH}/KAGParserEx/KAG.cpp
     ${KRKRSDL_PLUGINS_PATH}/KAGParserEx/KAGParserEx.cpp
+    ${KRKRSDL_PLUGINS_PATH}/KAGParserExb/KAG.cpp
+    ${KRKRSDL_PLUGINS_PATH}/KAGParserExb/KAGParserExb.cpp
 	${KRKRSDL_PLUGINS_PATH}/ExtKAGParser/ExtKAG.cpp
     ${KRKRSDL_PLUGINS_PATH}/ExtKAGParser/ExtKAGParser.cpp
 	${KRKRSDL_PLUGINS_PATH}/ExtKAGParser/TJSAry.cpp
@@ -140,7 +156,7 @@ set(KRKRSDL_PLUGINS_SRC
 if(USE_FFMPEG)
     list(APPEND KRKRSDL_PLUGINS_SRC ${KRKRSDL_PLUGINS_PATH}/wuffmpeg.cpp)
 endif()
-if(USE_SDL3 AND NOT OHOS AND ENABLE_AUTOTEST)
+if(NOT OHOS AND ENABLE_AUTOTEST)
     list(APPEND KRKRSDL_PLUGINS_SRC ${KRKRSDL_PLUGINS_PATH}/autotest.cpp)
 endif()
 
