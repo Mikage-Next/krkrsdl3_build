@@ -37,6 +37,19 @@ void MikageKRKRSetSkippedMovies(const char *newlineSeparatedNames);
 // picture is centered with black bars.
 void MikageKRKRSetStretchToScreen(bool enabled);
 
+// Lets the app enlarge the game's picture itself (Super Resolution). Called
+// on the main thread while a frame is being presented: commandBuffer is an
+// id<MTLCommandBuffer> with no encoder open, source and target are
+// id<MTLTexture>, and the rectangle is where the picture goes in target, in
+// pixels. Returns true when it encoded all of target, bars included; the
+// frame is drawn as usual otherwise. Movies played over the game are not
+// offered.
+typedef bool (*MikageKRKRFrameScaler)(void *context, void *commandBuffer, void *source, void *target,
+                                      double x, double y, double width, double height);
+// NULL removes it; do so before context goes away. The picture on screen is
+// drawn again. Metal renderer only; false with another one or no game.
+bool MikageKRKRSetFrameScaler(MikageKRKRFrameScaler scaler, void *context);
+
 typedef struct MikageKRKRStats {
     double framesPerSecond;
     double frameTimeMilliseconds;

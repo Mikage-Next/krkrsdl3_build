@@ -33,6 +33,7 @@
 #include "tjsCommHead.h"
 #include "TVPScript.h"
 #include "tvpinputdefs.h"
+#include "../cpp/core/render/backend/MetalRenderBackend.h"
 #include "../cpp/plugins/emoteplayer/emoteperformance.h"
 #include "../cpp/plugins/emoteplayer/emoteresourcecache.h"
 #import <UIKit/UIKit.h>
@@ -2186,6 +2187,19 @@ extern "C" bool MikageKRKRCaptureFrame(MikageKRKRCapturedFrame *frame)
             return false;
         }
     }
+}
+
+extern "C" bool MikageKRKRSetFrameScaler(MikageKRKRFrameScaler scaler, void *context)
+{
+    auto *backend = krkrsdl3::TVPGetRenderBackend();
+    if (!scaler || !MikageSDLHostIsRunning() || !backend || std::strcmp(backend->GetName(), "metal") != 0) {
+        krkrsdl3::SetMetalFrameScaler(nullptr, nullptr);
+        krkrsdl3::TVPInvalidatePresentation("host.scaler");
+        return !scaler;
+    }
+    krkrsdl3::SetMetalFrameScaler(scaler, context);
+    krkrsdl3::TVPInvalidatePresentation("host.scaler");
+    return true;
 }
 
 extern "C" void MikageKRKRFreeCapturedFrame(MikageKRKRCapturedFrame *frame)
