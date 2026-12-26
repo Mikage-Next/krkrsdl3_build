@@ -409,6 +409,11 @@ bool SDLCALL watchTermination(void *, SDL_Event *event)
 SDL_AppResult hostInit(void **appstate, int argc, char *argv[])
 {
     SDL_AddEventWatch(watchTermination, nullptr);
+    // MikageSDLHostAbortStart only quits an engine that has state. KRKR keeps
+    // none, so set a marker first: a script error thrown out of SDL_AppInit
+    // must still destroy the window and the script engine.
+    static char sessionMarker;
+    *appstate = &sessionMarker;
     SDL_AppResult result = SDL_AppInit(appstate, argc, argv);
     const char *actualRenderer = MikageKRKRGetActiveRendererName();
     if (actualRenderer && *actualRenderer)
